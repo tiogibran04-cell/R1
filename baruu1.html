@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FizzBuzz Logic Analyzer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@500&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .dashboard-panel {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .header {
+            margin-bottom: 30px;
+        }
+        h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #e2e8f0;
+            letter-spacing: -0.025em;
+        }
+        p.subtitle {
+            margin: 8px 0 0 0;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 24px;
+        }
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        input[type="number"] {
+            background-color: #0f172a;
+            border: 1px solid #475569;
+            color: #f8fafc;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        button {
+            width: 100%;
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        button:hover {
+            background-color: #4f46e5;
+        }
+        button:active {
+            transform: translateY(2px);
+        }
+        .terminal-container {
+            margin-top: 30px;
+            background-color: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .terminal-header {
+            background-color: #1e293b;
+            padding: 8px 16px;
+            font-size: 12px;
+            color: #94a3b8;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #eab308; }
+        .dot-green { background-color: #22c55e; }
+        .terminal-body {
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 15px;
+            color: #a7f3d0;
+            min-height: 24px;
+        }
+        .highlight-fizzbuzz { color: #10b981; font-weight: bold; text-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+        .highlight-fizz { color: #3b82f6; font-weight: bold; }
+        .highlight-buzz { color: #f59e0b; font-weight: bold; }
+        .highlight-normal { color: #cbd5e1; }
+        .highlight-error { color: #ef4444; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-panel">
+        <div class="header">
+            <h2>Algoritma FizzBuzz</h2>
+            <p class="subtitle">Evaluasi logika kelipatan 3 dan 5</p>
+        </div>
+        
+        <div class="input-group">
+            <label for="input-angka">Masukkan Nilai (1 - 50)</label>
+            <input type="number" id="input-angka" min="1" max="50" value="15">
+        </div>
+
+        <button onclick="jalankanLogika()">Eksekusi Program</button>
+
+        <div class="terminal-container">
+            <div class="terminal-header">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+                <span style="margin-left: 8px;">Console Output</span>
+            </div>
+            <div class="terminal-body" id="layar-terminal">
+                > _
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function jalankanLogika() {
+            const elemenInput = document.getElementById("input-angka").value;
+            const nilaiVariabel = parseInt(elemenInput);
+            const layarTerminal = document.getElementById("layar-terminal");
+
+            if (isNaN(nilaiVariabel) || nilaiVariabel < 1 || nilaiVariabel > 50) {
+                layarTerminal.innerHTML = "> <span class='highlight-error'>Error: Rentang nilai harus 1 sampai 50.</span>";
+                return;
+            }
+
+            if (nilaiVariabel % 3 === 0 && nilaiVariabel % 5 === 0) {
+                console.log("FizzBuzz");
+                layarTerminal.innerHTML = "> <span class='highlight-fizzbuzz'>FizzBuzz</span>";
+            } else if (nilaiVariabel % 3 === 0) {
+                console.log("Fizz");
+                layarTerminal.innerHTML = "> <span class='highlight-fizz'>Fizz</span>";
+            } else if (nilaiVariabel % 5 === 0) {
+                console.log("Buzz");
+                layarTerminal.innerHTML = "> <span class='highlight-buzz'>Buzz</span>";
+            } else {
+                console.log(nilaiVariabel);
+                layarTerminal.innerHTML = "> <span class='highlight-normal'>" + nilaiVariabel + "</span>";
+            }
+        }
+    </script>
+
+</body>
+</html>
